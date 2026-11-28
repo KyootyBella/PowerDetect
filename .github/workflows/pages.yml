@@ -22,7 +22,7 @@ jobs:
    - run: uv sync --locked
    - run: uv run pytest -q
    # Re-derives every contributed fingerprint from its sample command.
-   - run: uv run python tools/check_fingerprints.pywel
+   - run: uv run python tools/check_fingerprints.py
 
  build:
   needs: test
