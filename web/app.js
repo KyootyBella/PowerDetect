@@ -108,7 +108,8 @@ async function boot() {
 			$("dbcount").textContent = "(not in this build)";
 		}
 		const meta = $("meta");
-		meta.textContent = `${info.rules} rules · ${info.combos} combos · build ${manifest.version.slice(0, 8)} · offline`;
+		const availability = manifest.online ? "online" : "offline";
+		meta.textContent = `${info.rules} rules · ${info.combos} combos · build ${manifest.version.slice(0, 8)} · ${availability}`;
 		meta.classList.add("ok");
 		$("run").disabled = false;
 		setStatus("Ready.");

@@ -127,6 +127,24 @@ textarea {
 .sub {
 	color: var(--ink-2);
 }
+.github-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 6px 11px;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	color: var(--ink);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.4;
+	text-decoration: none;
+}
+.github-link:hover {
+	background: var(--ink);
+	border-color: var(--ink);
+	color: var(--panel);
+}
 .meta {
 	font: 12px var(--mono);
 	color: var(--ink-3);

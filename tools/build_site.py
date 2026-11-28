@@ -2,6 +2,7 @@
 
     uv run python tools/build_site.py            # with the fingerprint DB if data/ has one
     uv run python tools/build_site.py --no-db    # engine and rules only
+    uv run python tools/build_site.py --online   # mark a hosted build as online
 
 The site runs the real powerdetect package in the browser via Pyodide, so its
 verdicts are identical to the CLI. Output is deterministic (no timestamps).
@@ -31,6 +32,7 @@ PKG_FILES = ["__init__.py", "cmdline.py", "deobfuscate.py", "engine.py", "finger
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--no-db", action="store_true", help="do not bundle the fingerprint DB")
+    p.add_argument("--online", action="store_true", help="mark the site as hosted online")
     a = p.parse_args()
 
     if OUT.exists():
@@ -89,7 +91,7 @@ def main() -> None:
     for f in sorted(OUT.glob("*.*")):
         h.update(f.read_bytes())
     version = h.hexdigest()[:12]
-    manifest = {"version": version, "files": files, "db": db_name}
+    manifest = {"version": version, "files": files, "db": db_name, "online": a.online}
     (OUT / "py" / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
 
     size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())

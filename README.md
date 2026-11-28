@@ -127,7 +127,8 @@ Then open http://localhost:8765.
 
 **Publishing on GitHub Pages:** the workflow in `.github/workflows/pages.yml`
 runs the tests, fetches the runtime (refusing it unless the pinned hashes
-match), builds the site and deploys it. In the repository settings go to
+match), builds the site with its status set to **online**, and deploys it.
+Local builds remain labeled **offline**. In the repository settings go to
 **Pages** and set **Source** to **GitHub Actions**. The deploy step only runs
 on `main` and only while the repository is public.
 
