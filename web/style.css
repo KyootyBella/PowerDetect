@@ -755,3 +755,28 @@ pre {
 		grid-template-columns: 34px minmax(0, 1fr);
 	}
 }
+
+/* Screenshot mode (#showcase in the address): only the result bar and the
+   deobfuscated code of each command. */
+body.showcase .bar,
+body.showcase .stats,
+body.showcase .tools,
+body.showcase #clusters,
+body.showcase .foot,
+body.showcase .side,
+body.showcase .main > :not(.deob),
+body.showcase .deob > summary,
+body.showcase .deob .skel {
+	display: none;
+}
+body.showcase #results {
+	margin-top: 16px;
+}
+body.showcase .detail {
+	grid-template-columns: 1fr;
+}
+body.showcase .deob {
+	margin-top: 0;
+	border-top: 0;
+	padding-top: 6px;
+}

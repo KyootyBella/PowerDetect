@@ -225,6 +225,20 @@ function render() {
 				)
 				.join("")
 		: `<div class="empty">Nothing to show${hide ? " (LOW results are hidden)" : ""}.</div>`;
+	applyShowcase();
+}
+
+// Screenshot mode: add #showcase to the address to show only each result's bar and
+// its deobfuscated code. Remove it again to get the normal page back.
+function applyShowcase() {
+	const on = /showcase/i.test(location.hash);
+	document.body.classList.toggle("showcase", on);
+	if (!on) return;
+	document.querySelectorAll(".card").forEach((c) => {
+		c.open = true;
+		const d = c.querySelector("details.deob");
+		if (d) d.open = true;
+	});
 }
 
 function renderClusters() {
@@ -328,9 +342,9 @@ function row(r, open) {
 									)
 									.join("")}</div>
       </details>
-      <details class="more"><summary>deobfuscated code (${r.layers.length} layer${r.layers.length === 1 ? "" : "s"})</summary>
+      <details class="more deob"><summary>deobfuscated code (${r.layers.length} layer${r.layers.length === 1 ? "" : "s"})</summary>
         ${r.layers.map((l, i) => `<div class="layer">L${i} · ${esc(l.source)}</div><pre>${esc(l.text)}</pre>`).join("")}
-        <div class="layer">skeleton (input to the structural fingerprint)</div><pre>${esc(r.skeleton)}</pre>
+        <div class="skel"><div class="layer">skeleton (input to the structural fingerprint)</div><pre>${esc(r.skeleton)}</pre></div>
       </details>
       <details class="more"><summary>original command</summary><pre>${esc(r.raw)}</pre></details>
     </div>
@@ -417,6 +431,7 @@ function wire() {
 		);
 	});
 	$("onlyflagged").addEventListener("change", render);
+	window.addEventListener("hashchange", applyShowcase);
 	$("clusters").addEventListener("click", (e) => {
 		const a = e.target.closest("a[data-open]");
 		if (a) {
