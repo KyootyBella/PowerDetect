@@ -2,4 +2,4 @@
 from .engine import Report, Rules, analyze
 
 __all__ = ["analyze", "Rules", "Report"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

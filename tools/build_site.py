@@ -26,7 +26,7 @@ DB = ROOT / "data" / "known_fingerprints.toml"
 COMMUNITY = ROOT / "data" / "community"
 OUT = ROOT / "docs"
 PKG_FILES = ["__init__.py", "cmdline.py", "deobfuscate.py", "engine.py", "fingerprint.py",
-             "statements.py", "webapi.py", "rules.toml"]
+             "partial.py", "statements.py", "webapi.py", "rules.toml"]
 
 
 def main() -> None:

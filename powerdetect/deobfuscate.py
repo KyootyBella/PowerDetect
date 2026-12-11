@@ -8,9 +8,9 @@ import re
 import zlib
 from dataclasses import dataclass, field
 
-from . import cmdline
+from . import cmdline, partial
 
-MAX_ROUNDS = 25
+MAX_ROUNDS = 40
 MAX_DEPTH = 6  # nested encoded layers
 
 
@@ -216,8 +216,10 @@ def resolve_reverse(s: str, r: DeobResult) -> str:
     return _REVERSE.sub(rep, s)
 
 
-TRANSFORMS = [strip_ticks, resolve_char_array, resolve_char, resolve_format,
-              resolve_replace, resolve_reverse, resolve_join, unwrap_parens, fold_concat]
+TRANSFORMS = [strip_ticks, resolve_char_array, resolve_char, partial.resolve_slicing,
+              resolve_format, resolve_replace, resolve_reverse, resolve_join,
+              partial.resolve_join_infix, unwrap_parens, fold_concat,
+              partial.propagate_variables]
 
 
 # ---------------------------------------------------------------- embedded payloads
@@ -256,6 +258,10 @@ def _extract_payloads(text: str, r: DeobResult) -> list[Layer]:
             seen.add(t)
             r.hit("base64-blob")
             found.append(Layer("base64 blob", t))
+    for src, t in partial.xor_layers(text, r):
+        if t not in seen:
+            seen.add(t)
+            found.append(Layer(src, t))
     return found
 
 

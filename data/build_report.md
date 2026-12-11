@@ -1,7 +1,7 @@
 # Fingerprint DB build report
 
 - samples parsed: **2173**
-- fingerprints written: **1587** (MALICIOUS 299, SUSPICIOUS 1172, context-only 116)
+- fingerprints written: **1587** (MALICIOUS 300, SUSPICIOUS 1171, context-only 116)
 - fingerprints shared by more than one test: 341
 - skipped as too generic (skeleton < 25 chars): 172
 
@@ -9,7 +9,7 @@
 
 | source | LOW | SUSPICIOUS | MALICIOUS |
 |---|---|---|---|
-| atomic | 826 | 485 | 372 |
+| atomic | 820 | 490 | 373 |
 | lolbas | 348 | 121 | 21 |
 
 ## Deobfuscation robustness (Atomic PowerShell tests)
@@ -23,7 +23,7 @@ Each test is re-obfuscated deterministically; the fingerprint should not change.
 | case | 938 | 14 | 98.5% |
 | encoded | 952 | 0 | 100.0% |
 
-## Detection gaps: PowerShell samples scored LOW (418)
+## Detection gaps: PowerShell samples scored LOW (412)
 
 These are known attack commands that the rules alone do not flag. Candidates for new rules (the DB still labels them).
 
@@ -54,8 +54,6 @@ These are known attack commands that the rules alone do not flag. Candidates for
 - T1497.001: 4
 - T1059.001: 4
 - T1543.003: 4
-- T1546: 4
-- T1546.015: 4
 - T1546.018: 4
 - T1055.012: 4
 - T1027: 4
@@ -67,6 +65,8 @@ These are known attack commands that the rules alone do not flag. Candidates for
 - T1686: 3
 - T1016.001: 3
 - T1033: 3
+- T1057: 3
+- T1217: 3
 
 ## Revoke-Obfuscation CSV format
 

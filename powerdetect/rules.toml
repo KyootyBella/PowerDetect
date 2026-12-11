@@ -99,6 +99,19 @@ name = "Base64 blob"
 weight = 5
 why = "A long base64 string that decodes to readable data."
 
+[obfuscation.value-slicing]
+name = "Characters sliced from known values"
+weight = 20
+why = "Keywords rebuilt from single characters of fixed values ($env:ComSpec[4,15,25] is 'Iex', $ShellId[1]+$ShellId[13]+'x' is 'iex'). Only obfuscators write code like this."
+
+[obfuscation.xor-encoding]
+name = "XOR-encoded payload"
+weight = 25
+why = "A payload stored XOR-encrypted with a key written in the script and decrypted at run time. This exists only to hide the payload from scanners."
+
+# variable-propagation (values carried through $variables) is recorded in the report
+# but not scored: ordinary scripts use variables all the time.
+
 [obfuscation.max-depth-reached]
 name = "Excessive encoding depth"
 weight = 30

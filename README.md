@@ -23,8 +23,21 @@ The static site bundles the Python runtime and the same rules and fingerprint da
    nothing changes:
    - backticks, string concatenation, the `-f` format operator
    - `[char]` codes, `.Replace`/`-replace`, string reversal, `-join`
+   - **partial evaluation** (`partial.py`), for values the script builds at
+     run time:
+     - variables assembled piece by piece (`$a='Ne'; $a+='t.WebClient'`,
+       `"http://$h/$p"`, `sv`/`gv`)
+     - characters sliced from fixed values (`$env:ComSpec[4,15,25]`,
+       `$ShellId[1]+$ShellId[13]+'x'`, `(gv '*mdr*').Name[3,11,2]`)
+     - XOR-encrypted payloads with a key written in the script (`-bxor 0x35`
+       loops, or repeating string keys)
    - embedded payloads: base64 (with Gzip/Deflate) and nested `powershell -enc`,
      up to 6 layers deep
+
+   Partial evaluation never runs code. It only reads values fully determined by
+   literals in the script, or by values that are the same on every Windows
+   machine. A variable that a loop, condition, function or increment might
+   change is left alone.
 3. **Rules** (`rules.toml`, 129 rules and 12 combinations): each rule has
    - an ATT&CK tactic and technique,
    - a weight, plus capability tags such as `download`, `inmemory`, `evasion`
@@ -299,7 +312,7 @@ without the fingerprint database:
 
 | Data set                                                              | Coverage        |
 | --------------------------------------------------------------------- | --------------- |
-| Atomic Red Team PowerShell attacks (842, discovery excluded) detected | **60.8%**       |
+| Atomic Red Team PowerShell attacks (842, discovery excluded) detected | **61.5%**       |
 | – credential access / execution / exfiltration                        | 89% / 74% / 80% |
 | LOLBAS commands detected                                              | 29.0%           |
 | Benign admin / SCCM / Intune corpus (132): false positives            | **0**           |
@@ -324,8 +337,10 @@ become MALICIOUS.
 
 ## Limitations
 
-- Values computed at run time are not resolved: variables built in pieces,
-  `-bxor` loops, and `$env:comspec[4,15,25]` slicing.
+- Partial evaluation follows straight-line code only. Values that depend on
+  loops, conditions, functions, user input or the machine (`$env:USERNAME`,
+  `$env:PSModulePath`) are not resolved, and XOR is only decoded when the key
+  is a literal in the script.
 - LOW means no known attack behaviour was found. It is not proof of safety.
 - Vendor bootstrap one-liners (Chocolatey, Scoop) are behaviourally identical
   to download cradles and will be flagged. Allow-list them by fingerprint.

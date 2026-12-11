@@ -1,6 +1,6 @@
 [project]
 name = "powerdetect"
-version = "0.1.0"
+version = "0.2.0"
 description = "Deterministic static triage of (obfuscated) PowerShell command lines for SOC analysts"
 readme = "README.md"
 authors = [{ name = "KyootyBella" }]
