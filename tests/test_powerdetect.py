@@ -590,3 +590,21 @@ def test_loader_reads_tactic_subfolders(community):
     (community / "_drafts").mkdir()
     (community / "_drafts" / "b.toml").write_text("broken [", encoding="utf-8")
     assert len(FingerprintDB(community).entries) == 1
+
+
+def test_doc_counts_are_current():
+    import update_counts
+    for doc in update_counts.DOCS:
+        if doc.exists():
+            _, changes = update_counts.update(doc.read_text(encoding="utf-8"), update_counts.counts())
+            assert not changes, f"{doc.name}: {changes} - run tools/update_counts.py"
+
+
+def test_update_counts_rewrites_tagged_numbers():
+    import update_counts
+    text = "x <!-- count:rules -->1<!-- /count --> y <!-- count:fingerprints -->9<!-- /count -->"
+    new, changes = update_counts.update(text, {"rules": 130, "fingerprints": 1600})
+    assert new == "x <!-- count:rules -->130<!-- /count --> y <!-- count:fingerprints -->1,600<!-- /count -->"
+    assert len(changes) == 2
+    with pytest.raises(KeyError):
+        update_counts.update("<!-- count:nope -->1<!-- /count -->", {"rules": 1})

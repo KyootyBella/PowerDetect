@@ -23,6 +23,8 @@ jobs:
    - run: uv run pytest -q
    # Re-derives every contributed fingerprint from its sample command.
    - run: uv run python tools/check_fingerprints.py
+   # The rule / fingerprint counts in the docs must match the data.
+   - run: uv run python tools/update_counts.py --check
 
  build:
   needs: test

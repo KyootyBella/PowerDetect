@@ -457,6 +457,9 @@ def build() -> None:
           f"(MALICIOUS {vc['MALICIOUS']}, SUSPICIOUS {vc['SUSPICIOUS']}, "
           f"context-only {vc['context-only']}) in {len(groups)} files -> {FP_DIR}")
     print(f"report: {DATA / 'build_report.md'}")
+    # keep the fingerprint count in the README in step with the new database
+    from update_counts import main as update_counts
+    update_counts([])
 
 
 def main() -> None:

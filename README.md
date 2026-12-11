@@ -38,7 +38,7 @@ The static site bundles the Python runtime and the same rules and fingerprint da
    literals in the script, or by values that are the same on every Windows
    machine. A variable that a loop, condition, function or increment might
    change is left alone.
-3. **Rules** (`rules.toml`, 129 rules and 12 combinations): each rule has
+3. **Rules** (`rules.toml`, <!-- count:rules -->129<!-- /count --> rules and <!-- count:combos -->12<!-- /count --> combinations): each rule has
    - an ATT&CK tactic and technique,
    - a weight, plus capability tags such as `download`, `inmemory`, `evasion`
      and `persistence`,
@@ -276,7 +276,7 @@ exclusion for `data/` or run the tool on an analysis VM.
 
 `build` parses everything as text (nothing is executed) and writes:
 
-- `data/fingerprints/`: about 1,600 labelled fingerprints, one file per ATT&CK
+- `data/fingerprints/`: <!-- count:fingerprints -->1,587<!-- /count --> labelled fingerprints, one file per ATT&CK
   tactic (`credential-access.toml`, `persistence.toml` …) and per LOLBAS
   category (`lolbas-download.toml` …), sorted by technique. The generated
   [`data/fingerprints/README.md`](data/fingerprints/README.md) gives the
