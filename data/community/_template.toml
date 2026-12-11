@@ -1,5 +1,6 @@
-# Copy this file to data/community/<short-name>.toml (no leading underscore),
-# fill it in, and run:  uv run python tools/check_fingerprints.py
+# Copy this file to data/community/<tactic>/<short-name>.toml, where <tactic> is
+# the ATT&CK tactic folder (credential-access, execution, persistence, ...),
+# fill it in, and run:  uv run python tools/check_fingerprints.py --write-index
 # See CONTRIBUTING.md for the full guide.
 
 [[fingerprint]]

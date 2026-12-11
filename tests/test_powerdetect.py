@@ -545,3 +545,48 @@ def test_generated_fingerprint_folder_and_index_match():
     index = (folder / "README.md").read_text(encoding="utf-8")
     assert all(f"[`{name}.toml`]({name}.toml)" in index for name in files)
     assert len(FingerprintDB(folder).entries) > 1000
+
+
+@pytest.fixture
+def community(tmp_path, monkeypatch):
+    root = tmp_path / "community"
+    root.mkdir()
+    (root / "README.md").write_text("# Community\n\n<!-- index:start -->\n<!-- index:end -->\n",
+                                    encoding="utf-8")
+    monkeypatch.setattr(check_fingerprints, "COMMUNITY", root)
+    monkeypatch.setattr(check_fingerprints, "INDEX", root / "README.md")
+    return root
+
+
+def test_community_file_must_be_in_a_tactic_folder(community):
+    (community / "loose.toml").write_text(_entry(), encoding="utf-8")
+    problems = check_fingerprints.check([community])[0]
+    assert any("tactic folder" in p for p in problems), problems
+    (community / "loose.toml").unlink()
+    (community / "not-a-tactic").mkdir()
+    (community / "not-a-tactic" / "x.toml").write_text(_entry(), encoding="utf-8")
+    assert any("tactic folder" in p for p in check_fingerprints.check([community])[0])
+
+
+def test_community_index_is_generated_and_kept_current(community):
+    folder = community / "execution"
+    folder.mkdir()
+    (folder / "cradle.toml").write_text(_entry(mitre="T1059.001", author="tester"), encoding="utf-8")
+    (community / "_template.toml").write_text("not even toml [", encoding="utf-8")  # skipped
+    assert check_fingerprints.main([]) == 1                 # overview not written yet
+    assert check_fingerprints.main(["--write-index"]) == 0
+    text = (community / "README.md").read_text(encoding="utf-8")
+    assert "| [execution](#execution) | 1 | 1 | 0 |" in text
+    assert "[execution/cradle.toml](execution/cradle.toml)" in text and "Test cradle" in text
+    assert check_fingerprints.main([]) == 0                 # now current
+    (folder / "cradle.toml").write_text(_entry(label="Renamed"), encoding="utf-8")
+    assert check_fingerprints.main([]) == 1                 # stale again after a change
+
+
+def test_loader_reads_tactic_subfolders(community):
+    from powerdetect.fingerprint import FingerprintDB
+    (community / "execution").mkdir()
+    (community / "execution" / "a.toml").write_text(_entry(), encoding="utf-8")
+    (community / "_drafts").mkdir()
+    (community / "_drafts" / "b.toml").write_text("broken [", encoding="utf-8")
+    assert len(FingerprintDB(community).entries) == 1

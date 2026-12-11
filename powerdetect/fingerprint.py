@@ -114,10 +114,12 @@ FP_TYPES = ("structural", "payload", "behavior", "exact")
 
 
 def toml_files(path: Path | str) -> list[Path]:
-    """A .toml file, or every .toml file in a folder (sorted; names starting with '_' skipped)."""
+    """A .toml file, or every .toml file under a folder, including subfolders (sorted;
+    files and folders whose name starts with '_' or '.' are skipped, e.g. templates)."""
     p = Path(path)
     if p.is_dir():
-        return sorted(f for f in p.glob("*.toml") if not f.name.startswith("_"))
+        return sorted(f for f in p.rglob("*.toml")
+                      if not any(part.startswith(("_", ".")) for part in f.relative_to(p).parts))
     return [p]
 
 

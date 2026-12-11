@@ -37,6 +37,28 @@ body:
         - SUSPICIOUS
     validations:
       required: true
+  - type: dropdown
+    id: tactic
+    attributes:
+      label: Main ATT&CK tactic
+      description: The folder it goes in. Pick what the command is mainly about.
+      options:
+        - reconnaissance
+        - initial-access
+        - execution
+        - persistence
+        - privilege-escalation
+        - defense-impairment
+        - stealth
+        - credential-access
+        - discovery
+        - lateral-movement
+        - collection
+        - command-and-control
+        - exfiltration
+        - impact
+    validations:
+      required: true
   - type: input
     id: mitre
     attributes:

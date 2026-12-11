@@ -249,8 +249,10 @@ quoting. As a result, `IEX (New-Object Net.WebClient).DownloadString(…)`,
 ### Contributing fingerprints
 
 Seen something PowerDetect should recognise? Contributed fingerprints live in
-[`data/community/`](data/community/), one file per contribution, and ship with
-the website. Each entry includes a cleaned-up example command, and
+[`data/community/`](data/community/), laid out like the generated set: one
+folder per ATT&CK tactic, one file per contribution, and a generated overview
+in [`data/community/README.md`](data/community/README.md). They ship with the
+website. Each entry includes a cleaned-up example command, and
 `tools/check_fingerprints.py` re-derives its fingerprint so nothing is taken
 on trust. See [CONTRIBUTING.md](CONTRIBUTING.md) for the steps, or open a
 **Fingerprint contribution** issue if you don't use git.

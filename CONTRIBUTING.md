@@ -60,9 +60,21 @@ consider whether the entry is still useful, or skip that command.
 
 ### 3. Fill in the entry
 
-Save it as `data/community/<short-name>.toml`, for example
-`data/community/clickfix-mshta-2026.toml`. You can put several entries in one
-file. Start from [`data/community/_template.toml`](data/community/_template.toml):
+Save it in the folder of its main ATT&CK tactic, as
+`data/community/<tactic>/<short-name>.toml`, for example
+`data/community/execution/clickfix-mshta-2026.toml`. Create the folder if it
+doesn't exist yet. The tactic names are the same as the files in
+[`data/fingerprints/`](data/fingerprints/):
+
+`reconnaissance`, `initial-access`, `execution`, `persistence`,
+`privilege-escalation`, `defense-impairment`, `stealth`, `credential-access`,
+`discovery`, `lateral-movement`, `collection`, `command-and-control`,
+`exfiltration`, `impact`
+
+If a command covers several tactics, pick the one it is mainly about: a stager
+that downloads and runs code is `execution`, a scheduled task that re-launches
+it is `persistence`. You can put several entries in one file. Start from
+[`data/community/_template.toml`](data/community/_template.toml):
 
 ```toml
 [[fingerprint]]
@@ -82,13 +94,17 @@ tool, family or campaign if you know it, and what it does.
 ### 4. Check it
 
 ```bash
-uv run python tools/check_fingerprints.py
+uv run python tools/check_fingerprints.py --write-index
 ```
 
 The checker runs PowerDetect on every `sample` and confirms that the
 fingerprint comes out as the `value` you wrote. If you cleaned the sample
-after exporting, it tells you the new value. It also rejects:
+after exporting, it tells you the new value. With `--write-index` it also
+updates the overview in
+[`data/community/README.md`](data/community/README.md), which CI requires to
+be current. It also rejects:
 
+- files that aren't in a tactic folder,
 - entries that would match one of the known-good commands in `tests/data/`,
 - duplicate entries,
 - `LOW` verdicts,
@@ -103,14 +119,15 @@ uv run pytest -q
 
 ### 5. Open a pull request
 
-Commit only your file in `data/community/` and open a pull request. CI runs
-the same checks. In the description, say where the command came from (an
+Commit your file and the updated `data/community/README.md`, and open a pull
+request. CI runs the same checks. In the description, say where the command came from (an
 incident, a public report, a sandbox) as far as you are allowed to.
 
 ### No git? Open an issue
 
 Open a **Fingerprint contribution** issue and paste the cleaned command, a
-label and a verdict. A maintainer computes the fingerprint and adds it.
+label, a verdict and the tactic. A maintainer computes the fingerprint and
+adds it.
 
 ### Licensing
 
