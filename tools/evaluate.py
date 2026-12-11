@@ -81,7 +81,7 @@ def evaluate(rules: Rules, write_misses: bool = False) -> dict:
     res["benign_n"] = len(load_corpus(ROOT / "tests" / "data" / "benign.txt"))
 
     # same corpora WITH the generated fingerprint DB: it must not create FPs either
-    db_path = ROOT / "data" / "known_fingerprints.toml"
+    db_path = ROOT / "data" / "fingerprints"
     res["db_fp"] = []
     if db_path.exists():
         from powerdetect.fingerprint import FingerprintDB

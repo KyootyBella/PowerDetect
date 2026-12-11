@@ -534,3 +534,14 @@ def test_site_bundles_every_module():
     import build_site
     mods = {p.name for p in (Path(__file__).resolve().parents[1] / "powerdetect").glob("*.py")}
     assert mods - {"__main__.py"} <= set(build_site.PKG_FILES)
+
+
+def test_generated_fingerprint_folder_and_index_match():
+    from powerdetect.fingerprint import FingerprintDB
+    folder = Path(__file__).resolve().parents[1] / "data" / "fingerprints"
+    if not folder.is_dir():
+        pytest.skip("fingerprint database not built")
+    files = sorted(f.stem for f in folder.glob("*.toml"))
+    index = (folder / "README.md").read_text(encoding="utf-8")
+    assert all(f"[`{name}.toml`]({name}.toml)" in index for name in files)
+    assert len(FingerprintDB(folder).entries) > 1000

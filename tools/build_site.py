@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT))
 from powerdetect.fingerprint import toml_files, toml_str  # noqa: E402
 WEB = ROOT / "web"
 PKG = ROOT / "powerdetect"
-DB = ROOT / "data" / "known_fingerprints.toml"
+DB = ROOT / "data" / "fingerprints"   # one generated .toml per tactic / LOLBAS category
 COMMUNITY = ROOT / "data" / "community"
 OUT = ROOT / "docs"
 PKG_FILES = ["__init__.py", "cmdline.py", "deobfuscate.py", "engine.py", "fingerprint.py",
@@ -66,11 +66,13 @@ def main() -> None:
         files.append(f"powerdetect/{name}")
 
     db_name = None
+    generated = toml_files(DB) if DB.is_dir() else []
     community = toml_files(COMMUNITY) if COMMUNITY.is_dir() else []
-    if (DB.exists() or community) and not a.no_db:
-        # drop the '# example:' comments (raw attack commands) - only hashes and labels ship
-        lines = [l for l in DB.read_text(encoding="utf-8").splitlines()
-                 if not l.startswith("# example:")] if DB.exists() else []
+    if (generated or community) and not a.no_db:
+        # merged into one file for the browser; the '# example:' comments (raw attack
+        # commands) are dropped - only hashes and labels ship
+        lines = [l for f in generated for l in f.read_text(encoding="utf-8").splitlines()
+                 if not l.startswith("# example:")]
         # contributed entries: keep only what matching needs (no `sample` command lines)
         for f in community:
             for e in tomllib.loads(f.read_text(encoding="utf-8")).get("fingerprint", []):

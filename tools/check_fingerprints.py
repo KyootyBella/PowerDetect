@@ -26,7 +26,7 @@ from powerdetect import analyze  # noqa: E402
 from powerdetect.fingerprint import FingerprintDB, toml_files  # noqa: E402
 
 COMMUNITY = ROOT / "data" / "community"
-GENERATED = ROOT / "data" / "known_fingerprints.toml"
+GENERATED = ROOT / "data" / "fingerprints"
 KNOWN_GOOD = [ROOT / "tests" / "data" / "benign.txt", ROOT / "tests" / "data" / "borderline.txt"]
 
 REQUIRED = {"type", "value", "label", "verdict", "sample"}
@@ -130,7 +130,7 @@ def check(paths: list[Path]) -> tuple[list[str], list[str]]:
                 problems.append(f"{where}: duplicate of {seen[key]}")
             seen.setdefault(key, where)
             if key in generated:
-                notes.append(f"{where}: already in known_fingerprints.toml (fine if the label is better)")
+                notes.append(f"{where}: already in data/fingerprints/ (fine if the label is better)")
     return problems, notes
 
 

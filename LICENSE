@@ -23,6 +23,6 @@ SOFTWARE.
 --------------------------------------------------------------------------------
 
 The MIT License above covers the PowerDetect source code. It does not cover
-the generated fingerprint database (data/known_fingerprints.toml) or the copy
+the generated fingerprint database (data/fingerprints/) or the copy
 of it bundled with the website, which are derived from third-party data and
 remain under those projects' terms. See data/NOTICE.md.

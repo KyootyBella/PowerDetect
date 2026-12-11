@@ -160,7 +160,7 @@ powerdetect "powershell -nop -w hidden -enc JABjAD0A..."
 ```
 
 ```bash
-powerdetect --csv hunting_export.csv -q --known data/known_fingerprints.toml --known data/community
+powerdetect --csv hunting_export.csv -q --known data/fingerprints --known data/community
 ```
 
 ```bash
@@ -274,8 +274,12 @@ exclusion for `data/` or run the tool on an analysis VM.
 
 `build` parses everything as text (nothing is executed) and writes:
 
-- `data/known_fingerprints.toml`: about 1,600 labelled fingerprints. Use it
-  with `--known`.
+- `data/fingerprints/`: about 1,600 labelled fingerprints, one file per ATT&CK
+  tactic (`credential-access.toml`, `persistence.toml` …) and per LOLBAS
+  category (`lolbas-download.toml` …), sorted by technique. The generated
+  [`data/fingerprints/README.md`](data/fingerprints/README.md) gives the
+  overview: counts per file and a table of techniques with example names.
+  Load the whole folder with `--known data/fingerprints`.
 - `data/build_report.md`: statistics, detection gaps, and deobfuscation
   robustness (re-obfuscated variants keep the same fingerprint 98–100% of the
   time).
